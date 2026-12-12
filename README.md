@@ -68,7 +68,7 @@ CTranslate2) — only the Whisper model is fetched later, when you ask for a tra
   `sudo apt install ./readers-recorder_<version>_amd64.deb`
 - **Windows** (10 or later, 64-bit): `readers-recorder_<version>_windows_x64_setup.exe`. It is not
   signed: SmartScreen says « Windows protected your PC » — *More info* › *Run anyway*.
-- **macOS**: `…_macos_apple-silicon.dmg` (M1 and later) or `…_macos_intel.dmg`; drag the app to
+- **macOS** (14 or later): `…_macos_apple-silicon.dmg` (M1 and later) or `…_macos_intel.dmg`; drag the app to
   Applications. It is not signed by a paid Apple account: the first opening is refused — open
   *System Settings* › *Privacy & Security* and press *Open Anyway*. The Mac then asks once
   whether the app may use the microphone.

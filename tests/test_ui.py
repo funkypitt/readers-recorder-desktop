@@ -266,6 +266,36 @@ w.delete_current()
 spin(0.2)
 check("the last one gone: back to the welcome", not w.store.recordings() and w.stack.currentWidget() is w.welcome)
 
+# ---- the first transcription, the model not here yet ----------------------------------------------
+shutil.rmtree(model)
+os.environ["HF_HOME"] = os.path.join(WORK, "no-hub")          # nor in another program's cache
+asked = []
+w.ask = lambda question, yes, no: asked.append(question) or True
+
+
+def pretend_fetch(key, progress=None, stop=None):
+    """In place of 3 GB from huggingface.co: the canned model, after a moment."""
+    for i in range(1, 4):
+        time.sleep(0.2)
+        progress(i * 1_000_000_000, 3_000_000_000)
+    os.makedirs(model)
+    with open(os.path.join(model, "canned.json"), "w", encoding="utf-8") as f:
+        json.dump({"language": "fr", "heard": True, "segments": SAID, "pace": 0.05}, f)
+    with open(os.path.join(model, ".complete"), "w") as f:
+        f.write("test")
+    return model
+
+
+rr.fetch_model = pretend_fetch
+w.import_files([os.path.join(WORK, "Entretien avec Anne.m4a")])
+spin(0.3)
+check("without the model, the first transcription asks before fetching it", len(asked) == 1 and rr.size_label(rr.MODELS["large-v3"]["bytes"]) in asked[0], asked)
+check("the fetching is shown on the recording and in the status line", w.progress.isVisible() and "%" in w.progress_words.text() and "%" in w.status.toolTip(),
+      (w.progress_words.text(), w.status.toolTip()))
+check("once the model is here the recording is transcribed, without being asked again", until(lambda: w.store.get(w.current).has_text, 30) and len(asked) == 1)
+w.delete_current()
+spin(0.2)
+
 # ---- a recording cut short by a crash -----------------------------------------------------------
 os.makedirs(rr.session_dir(), exist_ok=True)
 lost = os.path.join(rr.session_dir(), "1765500000000.pcm")

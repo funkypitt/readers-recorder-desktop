@@ -652,6 +652,9 @@ def remote_rename(cfg, moves):
             try:
                 dav.move(folder + encode_segment(old), folder + encode_segment(new))
                 state[new] = state.pop(old)
+                # some servers give a moved file a new ETag: without asking, the next sync would
+                # take it for a file changed there and fetch it again
+                state[new]["etag"] = dav.etag_of(folder + encode_segment(new)) or state[new].get("etag")
             except WebDavError:
                 pass            # the next sync deletes the old name there and sends the new one
     write_sync_state(cfg, state)

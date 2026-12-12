@@ -204,7 +204,7 @@ _TR = {lang: {k: v[i] for k, v in _T.items()} for i, lang in enumerate(("fr", "d
 def _lang():
     for var in ("LC_ALL", "LC_MESSAGES", "LANG"):
         v = os.environ.get(var)
-        if v:
+        if v and not v.upper().startswith(("C.", "POSIX")) and v.upper() != "C":      # « C » is no language
             return v[:2].lower()
     return system_locale()[:2].lower()
 

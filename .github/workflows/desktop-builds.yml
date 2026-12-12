@@ -248,11 +248,14 @@ jobs:
           sudo apt-get install -y -qq ./out/readers-recorder_${VERSION}_amd64.deb
           export READERS_RECORDER_HOME="$RUNNER_TEMP/self"
           QT_QPA_PLATFORM=offscreen readers-recorder --self-test -
-          xvfb-run -a readers-recorder &
+          # its output goes to a file: a program left holding the step's own output would keep the step waiting
+          xvfb-run -a readers-recorder > "$RUNNER_TEMP/app.log" 2>&1 &
           PID=$!
           sleep 20
           kill -0 "$PID" && echo "it installed, started on a screen and was still running"
-          kill "$PID"
+          pkill -f '/opt/readers-recorder/readers-[r]ecorder' || true
+          kill "$PID" 2>/dev/null || true
+          cat "$RUNNER_TEMP/app.log"
 
       - uses: actions/upload-artifact@v4
         with:
