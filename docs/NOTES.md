@@ -65,19 +65,20 @@ Word error rate against the reference text (numbers written in digits count as e
 a reference that spells them, so no figure here can reach zero), and in brackets the number of
 words that were **inserted** — said by nobody:
 
-| settings | fr even | fr uneven | fr noisy | en even | en uneven | en noisy |
-|---|---:|---:|---:|---:|---:|---:|
-| Whisper's default: each passage primed with the text before it | 20.4 % (61) | 16.2 % (75) | 28.4 % (177) | 10.5 % (29) | 10.8 % (25) | 35.5 % (244) |
-| **each passage read for itself — what the app does** | 6.4 % (6) | 7.8 % (7) | 9.4 % (10) | 5.1 % (9) | 6.2 % (4) | 6.4 % (9) |
-| … with word timings and the silence guard | 7.2 % (8) | 7.3 % (6) | 10.1 % (11) | 5.5 % (10) | 9.1 % (7) | 6.3 % (10) |
-| … with every stretch of speech levelled first | 6.8 % (7) | 6.7 % (5) | 10.3 % (10) | 4.7 % (5) | 7.7 % (6) | 7.0 % (10) |
-| batched reading (sixteen passages at once) | 9.6 % (5) | 10.2 % (5) | 11.6 % (8) | 5.0 % (6) | 6.5 % (6) | 6.3 % (8) |
+| settings | fr even | fr uneven | fr noisy | en even | en uneven | en noisy | de even | de uneven | de noisy |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Whisper's default: each passage primed with the text before it | 20.4 % (61) | 16.2 % (75) | 28.4 % (177) | 10.5 % (29) | 10.8 % (25) | 35.5 % (244) | 31.8 % (153) | 5.5 % (11) | 11.6 % (52) |
+| **each passage read for itself — what the app does** | 6.4 % (6) | 7.8 % (7) | 9.4 % (10) | 5.1 % (9) | 6.2 % (4) | 6.4 % (9) | 4.1 % (7) | 3.6 % (5) | 4.7 % (8) |
+| … with word timings and the silence guard | 7.2 % (8) | 7.3 % (6) | 10.1 % (11) | 5.5 % (10) | 9.1 % (7) | 6.3 % (10) | 5.0 % (8) | 5.9 % (7) | 5.0 % (9) |
+| … with every stretch of speech levelled first | 6.8 % (7) | 6.7 % (5) | 10.3 % (10) | 4.7 % (5) | 7.7 % (6) | 7.0 % (10) | 3.5 % (3) | 3.6 % (4) | 4.1 % (5) |
+| batched reading (sixteen passages at once) | 9.6 % (5) | 10.2 % (5) | 11.6 % (8) | 5.0 % (6) | 6.5 % (6) | 6.3 % (8) | 4.1 % (4) | 5.5 % (3) | 4.9 % (4) |
 
 What it shows:
 
 - **Reading each passage for itself** (`condition_on_previous_text=False`) is the setting that
-  matters: Whisper's default — each passage primed with the text before it — makes two to five
-  times more errors, nearly all of them inserted words: once a passage goes wrong, the following
+  matters: Whisper's default — each passage primed with the text before it — makes more errors on
+  every one of the nine recordings, from one and a half times to eight times as many, nearly all
+  of them inserted words: once a passage goes wrong, the following
   ones repeat it. This is the setting the app uses. (The test exaggerates it somewhat: its
   sentences are unrelated, so the text before never helps. In a real talk it helps a little
   with names — which is what « words to spell right » is for.)
@@ -85,7 +86,7 @@ What it shows:
   it out took the French recording from 46 % of errors to 76 %, the English one from 70 % to
   81 % — silences and noise transcribed into sentences.
 - **Batched reading** (several passages at once, as WhisperX does) is four times faster on a
-  graphics card and as good in English, but lost whole sentences in French. Not used: this
+  graphics card and as good in English and nearly so in German, but lost whole sentences in French. Not used: this
   app is for accuracy.
 - **Bringing every stretch of speech to the same level first** made no steady difference, even
   with voices 24 dB apart: Whisper copes. Not done — the original recording is what is read.
