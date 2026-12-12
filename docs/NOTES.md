@@ -112,10 +112,13 @@ for « fusil M16 »: with `M16` among the words, it wrote « M16 ».
   back, the engine process, the window.
 - By hand on Linux (12 December 2026): the real microphone and sound card; French, English and
   German samples transcribed by the packaged engine on the graphics card and on the processor.
+- Also by hand on Linux, the same day: the « quicker » model fetched from huggingface.co (stopped,
+  then carried on from where it was) and used; NVIDIA's libraries fetched from pypi.org and a
+  transcription run with them alone; the window against a WebDAV server (a recording brought
+  in, one arriving from the phone, a rename, a deletion, the server gone).
 - **Not tested**: a recording or a real transcription on Windows or macOS (the builds run there
-  only on GitHub's machines); the graphics card on Windows; fetching NVIDIA's libraries from
-  the settings; a real phone on the same WebDAV folder (the sync is tested against files laid
-  out as the phone's code lays them out).
+  only on GitHub's machines); the graphics card on Windows; a real phone on the same WebDAV
+  folder (the sync is tested against files laid out as the phone's code lays them out).
 
 ## Releasing
 

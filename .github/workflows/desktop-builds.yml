@@ -102,7 +102,7 @@ jobs:
           python -c "from PyQt5 import QtWidgets; import onnxruntime; print('Qt then onnxruntime', onnxruntime.__version__)"
           packaging/build-app.sh "Readers Recorder" packaging/readers-recorder.ico
           du -sh "dist/Readers Recorder"
-          find "dist/Readers Recorder" -iname 'msvcp140*.dll' -o -iname 'vcruntime140*.dll' | xargs ls -la
+          find "dist/Readers Recorder" \( -iname 'msvcp140*.dll' -o -iname 'vcruntime140*.dll' \) -exec ls -la {} +
           command -v iscc >/dev/null || choco install innosetup -y --no-progress
           iscc="$(command -v iscc || echo '/c/Program Files (x86)/Inno Setup 6/ISCC.exe')"
           mkdir -p out

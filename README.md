@@ -38,7 +38,7 @@ computer except to that folder.
   show what is installed and delete it.
 - **With an NVIDIA graphics card** (Linux, Windows) transcribing is ten to thirty times faster: an
   hour in two to four minutes. It needs two NVIDIA libraries (cuBLAS, cuDNN): found where other
-  programs left them, or fetched from the settings (about 1.3 GB, from pypi.org). Without a card —
+  programs left them, or fetched from the settings (1.3 GB to fetch, 2 GB on the disk, from pypi.org). Without a card —
   and on a Mac — the processor does the work: about a third of the recording's length on a strong
   desktop, about its whole length on a laptop, for the careful model.
 - **A recording's page**: its title (a field: click, type, Enter — blank goes back to the
