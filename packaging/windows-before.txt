@@ -1,0 +1,9 @@
+Reader's Recorder records, brings in sound files and transcribes what was said, on this
+computer: nothing is sent anywhere.
+
+The first transcription asks before fetching the Whisper model it needs (3.1 GB for the careful
+one, 1.6 GB for the quicker one), once, from huggingface.co.
+
+With an NVIDIA graphics card, transcribing is ten to thirty times faster; the settings offer to
+fetch the two NVIDIA libraries it needs (about 1.3 GB). Without one, the processor does the
+work: count about the recording's own length.

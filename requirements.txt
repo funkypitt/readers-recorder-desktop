@@ -1,0 +1,5 @@
+# What the app is made of. The builds add pyinstaller; the tests add wsgidav and cheroot.
+PyQt5==5.15.11
+requests
+numpy
+faster-whisper>=1.2

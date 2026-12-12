@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Reader's Recorder
+Comment=Record, bring in sound files, and have what was said transcribed with care on this computer
+Comment[fr]=Enregistrer, importer des fichiers audio et faire transcrire avec soin ce qui a été dit, sur cet ordinateur
+Comment[de]=Aufnehmen, Audiodateien importieren und das Gesagte sorgfältig auf diesem Computer transkribieren
+Exec=readers-recorder
+Icon=readers-recorder
+Terminal=false
+Categories=AudioVideo;Audio;Recorder;Office;Qt;
+Keywords=record;recorder;dictaphone;transcribe;transcription;whisper;speech;webdav;kdrive;nextcloud;
+StartupWMClass=readers-recorder
