@@ -22,6 +22,15 @@ from urllib.parse import quote, unquote, urljoin, urlparse
 
 import numpy as np
 import requests
+
+if sys.platform == "win32":
+    # PyQt5 brings an old Microsoft C++ library (msvcp140.dll); loaded first, it crashes the speech
+    # detector's onnxruntime, built for a newer one. Loaded before Qt, onnxruntime finds the newer.
+    try:
+        import onnxruntime                          # noqa: F401
+    except Exception:
+        pass
+
 from PyQt5 import QtCore, QtGui, QtMultimedia, QtWidgets
 
 APP = "readers-recorder"

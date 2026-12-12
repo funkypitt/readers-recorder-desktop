@@ -94,8 +94,15 @@ jobs:
         if: runner.os == 'Windows'
         shell: bash
         run: |
+          # PyQt5 carries a Microsoft C++ runtime from 2019; onnxruntime needs a newer one and
+          # crashes with the old. Without PyQt5's copies, the build takes this machine's.
+          QTBIN="$(python -c 'import PyQt5, os; print(os.path.join(os.path.dirname(PyQt5.__file__), "Qt5", "bin"))')"
+          ls "$QTBIN" | grep -iE '^(msvcp140|vcruntime140|concrt140)' || true
+          rm -f "$QTBIN"/msvcp140*.dll "$QTBIN"/vcruntime140*.dll "$QTBIN"/concrt140.dll
+          python -c "from PyQt5 import QtWidgets; import onnxruntime; print('Qt then onnxruntime', onnxruntime.__version__)"
           packaging/build-app.sh "Readers Recorder" packaging/readers-recorder.ico
           du -sh "dist/Readers Recorder"
+          find "dist/Readers Recorder" -iname 'msvcp140*.dll' -o -iname 'vcruntime140*.dll' | xargs ls -la
           command -v iscc >/dev/null || choco install innosetup -y --no-progress
           iscc="$(command -v iscc || echo '/c/Program Files (x86)/Inno Setup 6/ISCC.exe')"
           mkdir -p out
