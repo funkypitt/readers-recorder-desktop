@@ -12,10 +12,11 @@ ARGS=(--noconfirm --windowed --name "$NAME"
       --add-data "packaging/fonts${SEP}fonts"
       --collect-data faster_whisper
       --collect-all ctranslate2
-      --collect-all onnxruntime
+      --collect-binaries onnxruntime --collect-data onnxruntime --collect-submodules onnxruntime.capi
       --collect-all av
       --collect-submodules tokenizers
       --exclude-module pyarrow --exclude-module jiwer --exclude-module torch --exclude-module matplotlib
+      --exclude-module onnxruntime.quantization --exclude-module onnxruntime.transformers --exclude-module onnxruntime.tools
       --exclude-module tkinter --exclude-module IPython --exclude-module pytest)
 [ -n "$ICON" ] && ARGS+=(--icon "$ICON")
 [ "$(uname -s)" = Darwin ] && ARGS+=(--osx-bundle-identifier ch.gallaz.readersrecorder)
