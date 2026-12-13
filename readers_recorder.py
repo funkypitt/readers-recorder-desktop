@@ -1671,6 +1671,8 @@ def engine_main(job_file):
         import traceback
         say({"error": f"{type(e).__name__}: {e}"[:400], "trace": traceback.format_exc()[-2000:]})
         return 1
+    finally:
+        progress.close()
 
 
 def engine_command():
@@ -2126,9 +2128,14 @@ class Player(QtCore.QObject):
             fmt.setCodec("audio/pcm")
             fmt.setByteOrder(QtMultimedia.QAudioFormat.LittleEndian)
             fmt.setSampleType(QtMultimedia.QAudioFormat.SignedInt)
-            self.output = QtMultimedia.QAudioOutput(QtMultimedia.QAudioDeviceInfo.defaultOutputDevice(), fmt, self)
+            dev = QtMultimedia.QAudioDeviceInfo.defaultOutputDevice()
+            if dev.isNull():
+                raise RuntimeError("no audio output device")
+            self.output = QtMultimedia.QAudioOutput(dev, fmt, self)
             self.output.setBufferSize(Decoder.RATE * 4 // 5)        # a fifth of a second
             self.sink = self.output.start()
+            if self.sink is None:
+                raise RuntimeError("audio output could not start")
 
     def play(self):
         if not self.path:
@@ -2342,10 +2349,7 @@ class Transcriber(QtCore.QObject):
             except (OSError, ValueError):
                 pass
         for p in (job["out"], job["job_file"], job["out"] + ".progress"):
-            try:
-                os.remove(p)
-            except OSError:
-                pass
+            remove(p)
         if job.get("cancelled"):
             pass
         elif result is not None:
@@ -3788,8 +3792,9 @@ def self_test(report):
     remove_tree(work)
     text = f"reader's recorder {VERSION} · {sys.platform} · self-test: {'all good' if ok else 'FAILED'}\n" + "\n".join(lines) + "\n"
     if report == "-":
-        sys.stdout.write(text)
-        sys.stdout.flush()
+        if sys.stdout:
+            sys.stdout.write(text)
+            sys.stdout.flush()
     else:
         with open(report, "w", encoding="utf-8") as f:
             f.write(text)
@@ -3801,7 +3806,8 @@ def unexpected(kind, error, trace):
     (Left alone, PyQt ends the whole program on the spot, recording in hand.)"""
     import traceback
     words = "".join(traceback.format_exception(kind, error, trace))
-    sys.stderr.write(words)
+    if sys.stderr:
+        sys.stderr.write(words)
     try:
         os.makedirs(DATA_DIR, exist_ok=True)
         with open(os.path.join(DATA_DIR, "errors.log"), "a", encoding="utf-8") as f:

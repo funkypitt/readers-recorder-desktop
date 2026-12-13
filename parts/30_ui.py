@@ -425,9 +425,14 @@ class Player(QtCore.QObject):
             fmt.setCodec("audio/pcm")
             fmt.setByteOrder(QtMultimedia.QAudioFormat.LittleEndian)
             fmt.setSampleType(QtMultimedia.QAudioFormat.SignedInt)
-            self.output = QtMultimedia.QAudioOutput(QtMultimedia.QAudioDeviceInfo.defaultOutputDevice(), fmt, self)
+            dev = QtMultimedia.QAudioDeviceInfo.defaultOutputDevice()
+            if dev.isNull():
+                raise RuntimeError("no audio output device")
+            self.output = QtMultimedia.QAudioOutput(dev, fmt, self)
             self.output.setBufferSize(Decoder.RATE * 4 // 5)        # a fifth of a second
             self.sink = self.output.start()
+            if self.sink is None:
+                raise RuntimeError("audio output could not start")
 
     def play(self):
         if not self.path:
@@ -641,10 +646,7 @@ class Transcriber(QtCore.QObject):
             except (OSError, ValueError):
                 pass
         for p in (job["out"], job["job_file"], job["out"] + ".progress"):
-            try:
-                os.remove(p)
-            except OSError:
-                pass
+            remove(p)
         if job.get("cancelled"):
             pass
         elif result is not None:

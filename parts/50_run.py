@@ -99,8 +99,9 @@ def self_test(report):
     remove_tree(work)
     text = f"reader's recorder {VERSION} · {sys.platform} · self-test: {'all good' if ok else 'FAILED'}\n" + "\n".join(lines) + "\n"
     if report == "-":
-        sys.stdout.write(text)
-        sys.stdout.flush()
+        if sys.stdout:
+            sys.stdout.write(text)
+            sys.stdout.flush()
     else:
         with open(report, "w", encoding="utf-8") as f:
             f.write(text)
@@ -112,7 +113,8 @@ def unexpected(kind, error, trace):
     (Left alone, PyQt ends the whole program on the spot, recording in hand.)"""
     import traceback
     words = "".join(traceback.format_exception(kind, error, trace))
-    sys.stderr.write(words)
+    if sys.stderr:
+        sys.stderr.write(words)
     try:
         os.makedirs(DATA_DIR, exist_ok=True)
         with open(os.path.join(DATA_DIR, "errors.log"), "a", encoding="utf-8") as f:

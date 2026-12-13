@@ -513,6 +513,8 @@ def engine_main(job_file):
         import traceback
         say({"error": f"{type(e).__name__}: {e}"[:400], "trace": traceback.format_exc()[-2000:]})
         return 1
+    finally:
+        progress.close()
 
 
 def engine_command():
