@@ -34,7 +34,7 @@ if sys.platform == "win32":
 from PyQt5 import QtCore, QtGui, QtMultimedia, QtWidgets
 
 APP = "readers-recorder"
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 
 
 # ------------------------------------------------------------------------------------------
