@@ -2349,7 +2349,10 @@ class Transcriber(QtCore.QObject):
             except (OSError, ValueError):
                 pass
         for p in (job["out"], job["job_file"], job["out"] + ".progress"):
-            remove(p)
+            try:
+                remove(p)
+            except OSError:
+                pass
         if job.get("cancelled"):
             pass
         elif result is not None:
